@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime, ARRAY, func
+from sqlalchemy import Column, Integer, String, DateTime, JSON, func
 from app.core.database import Base
 
 
@@ -9,5 +9,5 @@ class User(Base):
     phone = Column(String(20), unique=True, nullable=False)
     name = Column(String(100))
     city = Column(String(50))
-    interests = Column(ARRAY(String))
+    interests = Column(JSON)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
